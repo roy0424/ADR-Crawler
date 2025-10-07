@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADR Crawler - 자율배달로봇 데이터 수집</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 ADR Crawler</h1>
+            <p>자율배달로봇(Autonomous Delivery Robot) 데이터 수집 및 조회</p>
+        </header>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <h2>📊 수집 통계</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🐦</div>
+                    <div class="stat-label">Twitter/X</div>
+                    <div class="stat-value" id="stat-twitter">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📰</div>
+                    <div class="stat-label">BBC News</div>
+                    <div class="stat-value" id="stat-bbc">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-label">Reddit</div>
+                    <div class="stat-value" id="stat-reddit">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crawl Control Section -->
+        <section class="crawl-section">
+            <h2>🔍 데이터 수집</h2>
+            <div class="crawl-form">
+                <div class="form-group">
+                    <label for="crawl-type-select">수집 타입</label>
+                    <select id="crawl-type-select">
+                        <option value="robot">🤖 로봇/드론 배달</option>
+                        <option value="human">🚚 사람 배달 문제</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="source-select">플랫폼 선택</label>
+                    <select id="source-select">
+                        <option value="all">전체</option>
+                        <option value="twitter">Twitter/X</option>
+                        <option value="bbc">BBC News</option>
+                        <option value="reddit">Reddit</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start-date">시작 날짜</label>
+                        <input type="date" id="start-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="end-date">종료 날짜</label>
+                        <input type="date" id="end-date">
+                    </div>
+                </div>
+
+                <button id="start-crawl-btn" class="btn btn-primary">크롤링 시작</button>
+
+                <div id="crawl-status" class="status-message" style="display: none;">
+                    <span id="status-text"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data View Section -->
+        <section class="data-section">
+            <h2>📋 데이터 조회</h2>
+
+            <div class="view-controls">
+                <div class="form-group">
+                    <label for="view-source-select">플랫폼</label>
+                    <select id="view-source-select">
+                        <option value="twitter">Twitter/X</option>
+                        <option value="bbc">BBC News</option>
+                        <option value="reddit">Reddit</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="view-start-date">시작 날짜</label>
+                        <input type="date" id="view-start-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="view-end-date">종료 날짜</label>
+                        <input type="date" id="view-end-date">
+                    </div>
+                </div>
+
+                <button id="load-data-btn" class="btn btn-secondary">데이터 불러오기</button>
+            </div>
+
+            <div id="data-container" class="data-container">
+                <p class="empty-message">데이터를 불러오려면 위의 버튼을 클릭하세요.</p>
+            </div>
+
+            <div id="pagination" class="pagination" style="display: none;"></div>
+        </section>
+    </div>
+
+    <!-- Modal for detailed view -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
